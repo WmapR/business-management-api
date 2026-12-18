@@ -1,0 +1,26 @@
+
+services:
+  db:
+    image: postgres:17
+    container_name: business-api-db
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: business_db
+      POSTGRES_USER: business_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+
+    ports:
+      - "127.0.0.1:5433:5432"
+
+    volumes:
+      - business_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U business_user -d business_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  business_postgres_data:
